@@ -1,0 +1,1121 @@
+{
+  "benchmark_version": 1,
+  "cases": [
+    {
+      "case_id": "expense_tracker",
+      "title": "Expense Tracker",
+      "requirement": "Build a student expense tracker. Students can record expenses, categorize them, search transactions and view monthly spending summaries.",
+      "expected_entities": [
+        "Expense"
+      ],
+      "expected_features": [
+        "create expenses",
+        "search expenses",
+        "monthly spending summary"
+      ],
+      "expected_rag_sources": [
+        "sqlite_search_and_indexes.md",
+        "frontend_fetch_patterns.md",
+        "testing_and_debugging.md"
+      ],
+      "reference_specification": {
+        "source_requirement": "Build a student expense tracker. Students can record expenses, categorize them, search transactions and view monthly spending summaries.",
+        "application_name": "Student Expense Tracker",
+        "application_slug": "student-expense-tracker-benchmark",
+        "purpose": "Help college students record and review everyday expenses.",
+        "application_category": "expense tracker",
+        "target_users": [
+          "College students"
+        ],
+        "user_roles": [
+          "Student"
+        ],
+        "core_features": [
+          "create expenses",
+          "view expenses",
+          "update expenses",
+          "delete expenses",
+          "search expenses",
+          "monthly spending summary",
+          "dashboard"
+        ],
+        "functional_requirements": [
+          {
+            "requirement_id": "FR-01",
+            "description": "Create and manage expense records",
+            "priority": "must",
+            "acceptance_criteria": [
+              "A user can create an expense with title, amount, category and date.",
+              "A saved expense appears in the expense list."
+            ]
+          },
+          {
+            "requirement_id": "FR-02",
+            "description": "Search expense records",
+            "priority": "must",
+            "acceptance_criteria": [
+              "A user can search expense titles and categories."
+            ]
+          },
+          {
+            "requirement_id": "FR-03",
+            "description": "Review monthly totals",
+            "priority": "must",
+            "acceptance_criteria": [
+              "The dashboard reports expense counts and totals."
+            ]
+          }
+        ],
+        "non_functional_requirements": [],
+        "data_entities": [
+          {
+            "name": "Expense",
+            "description": "An individual student expense record.",
+            "fields": [
+              {
+                "name": "title",
+                "data_type": "string",
+                "required": true,
+                "unique": false,
+                "description": "Short expense label"
+              },
+              {
+                "name": "amount",
+                "data_type": "number",
+                "required": true,
+                "unique": false,
+                "description": "Expense amount"
+              },
+              {
+                "name": "category",
+                "data_type": "string",
+                "required": true,
+                "unique": false,
+                "description": "Food, travel, education or other category"
+              },
+              {
+                "name": "expense_date",
+                "data_type": "date",
+                "required": true,
+                "unique": false,
+                "description": "Date the expense occurred"
+              },
+              {
+                "name": "notes",
+                "data_type": "text",
+                "required": false,
+                "unique": false,
+                "description": "Optional note"
+              }
+            ],
+            "primary_key": "id",
+            "display_field": "title"
+          }
+        ],
+        "relationships": [],
+        "suggested_pages": [
+          "Dashboard",
+          "Expenses"
+        ],
+        "pages": [
+          {
+            "name": "Dashboard",
+            "purpose": "Review overall and monthly spending",
+            "components": [],
+            "related_entities": [
+              "Expense"
+            ]
+          },
+          {
+            "name": "Expenses",
+            "purpose": "Create, search, edit and delete expenses",
+            "components": [
+              "Expense form",
+              "Expense table",
+              "Search"
+            ],
+            "related_entities": [
+              "Expense"
+            ]
+          }
+        ],
+        "authentication": {
+          "required": false,
+          "methods": [],
+          "notes": ""
+        },
+        "assumptions": [],
+        "open_questions": [],
+        "constraints": [
+          "Use FastAPI, HTML/CSS/JavaScript and SQLite."
+        ],
+        "out_of_scope": [
+          "Bank account integration",
+          "Payment processing"
+        ]
+      }
+    },
+    {
+      "case_id": "library_management",
+      "title": "Library Management",
+      "requirement": "Build a library management system with book and student records, book search, issue and return tracking, and a dashboard of issued books.",
+      "expected_entities": [
+        "Book",
+        "Student",
+        "BookIssue"
+      ],
+      "expected_features": [
+        "book management",
+        "issue books",
+        "return books"
+      ],
+      "expected_rag_sources": [
+        "fastapi_crud_patterns.md",
+        "sqlite_search_and_indexes.md",
+        "security_guidelines.md"
+      ],
+      "reference_specification": {
+        "source_requirement": "Build a library management system with book and student records, book search, issue and return tracking, and a dashboard of issued books.",
+        "application_name": "Library Management System",
+        "application_slug": "library-management-benchmark",
+        "purpose": "Manage a small library's books, students and issue records.",
+        "application_category": "library management system",
+        "target_users": [
+          "Librarians",
+          "Students"
+        ],
+        "user_roles": [
+          "Admin",
+          "Student"
+        ],
+        "core_features": [
+          "book management",
+          "student management",
+          "search books",
+          "issue books",
+          "return books",
+          "issued books dashboard"
+        ],
+        "functional_requirements": [
+          {
+            "requirement_id": "FR-01",
+            "description": "Manage books",
+            "priority": "must",
+            "acceptance_criteria": [
+              "An administrator can create, view, update and delete book records."
+            ]
+          },
+          {
+            "requirement_id": "FR-02",
+            "description": "Manage students",
+            "priority": "must",
+            "acceptance_criteria": [
+              "An administrator can maintain student records."
+            ]
+          },
+          {
+            "requirement_id": "FR-03",
+            "description": "Track book issues",
+            "priority": "must",
+            "acceptance_criteria": [
+              "An issue record references an existing book and student."
+            ]
+          },
+          {
+            "requirement_id": "FR-04",
+            "description": "Track returns",
+            "priority": "must",
+            "acceptance_criteria": [
+              "An issue record can store a return date and status."
+            ]
+          }
+        ],
+        "non_functional_requirements": [],
+        "data_entities": [
+          {
+            "name": "Book",
+            "description": "A book in the library catalog.",
+            "fields": [
+              {
+                "name": "title",
+                "data_type": "string",
+                "required": true,
+                "unique": false,
+                "description": ""
+              },
+              {
+                "name": "author",
+                "data_type": "string",
+                "required": true,
+                "unique": false,
+                "description": ""
+              },
+              {
+                "name": "isbn",
+                "data_type": "string",
+                "required": true,
+                "unique": true,
+                "description": ""
+              },
+              {
+                "name": "category",
+                "data_type": "string",
+                "required": true,
+                "unique": false,
+                "description": ""
+              }
+            ],
+            "primary_key": "id",
+            "display_field": "title"
+          },
+          {
+            "name": "Student",
+            "description": "A registered library student.",
+            "fields": [
+              {
+                "name": "student_id",
+                "data_type": "string",
+                "required": true,
+                "unique": true,
+                "description": ""
+              },
+              {
+                "name": "name",
+                "data_type": "string",
+                "required": true,
+                "unique": false,
+                "description": ""
+              },
+              {
+                "name": "email",
+                "data_type": "string",
+                "required": true,
+                "unique": true,
+                "description": ""
+              }
+            ],
+            "primary_key": "id",
+            "display_field": "name"
+          },
+          {
+            "name": "BookIssue",
+            "description": "A book issue and return transaction.",
+            "fields": [
+              {
+                "name": "book_id",
+                "data_type": "integer",
+                "required": true,
+                "unique": false,
+                "description": ""
+              },
+              {
+                "name": "student_id",
+                "data_type": "integer",
+                "required": true,
+                "unique": false,
+                "description": ""
+              },
+              {
+                "name": "issue_date",
+                "data_type": "date",
+                "required": true,
+                "unique": false,
+                "description": ""
+              },
+              {
+                "name": "due_date",
+                "data_type": "date",
+                "required": true,
+                "unique": false,
+                "description": ""
+              },
+              {
+                "name": "returned_date",
+                "data_type": "date",
+                "required": false,
+                "unique": false,
+                "description": ""
+              },
+              {
+                "name": "status",
+                "data_type": "string",
+                "required": true,
+                "unique": false,
+                "description": ""
+              }
+            ],
+            "primary_key": "id",
+            "display_field": "status"
+          }
+        ],
+        "relationships": [
+          {
+            "from_entity": "Book",
+            "to_entity": "BookIssue",
+            "relationship_type": "one-to-many",
+            "description": ""
+          },
+          {
+            "from_entity": "Student",
+            "to_entity": "BookIssue",
+            "relationship_type": "one-to-many",
+            "description": ""
+          }
+        ],
+        "suggested_pages": [
+          "Dashboard",
+          "Books",
+          "Students",
+          "Issue and Return"
+        ],
+        "pages": [
+          {
+            "name": "Dashboard",
+            "purpose": "Review book and issue counts",
+            "components": [],
+            "related_entities": [
+              "Book",
+              "BookIssue"
+            ]
+          },
+          {
+            "name": "Books",
+            "purpose": "Manage and search books",
+            "components": [],
+            "related_entities": [
+              "Book"
+            ]
+          },
+          {
+            "name": "Students",
+            "purpose": "Manage student records",
+            "components": [],
+            "related_entities": [
+              "Student"
+            ]
+          },
+          {
+            "name": "Issue and Return",
+            "purpose": "Record loans and returns",
+            "components": [],
+            "related_entities": [
+              "BookIssue",
+              "Book",
+              "Student"
+            ]
+          }
+        ],
+        "authentication": {
+          "required": false,
+          "methods": [],
+          "notes": ""
+        },
+        "assumptions": [],
+        "open_questions": [],
+        "constraints": [
+          "Use FastAPI, HTML/CSS/JavaScript and SQLite."
+        ],
+        "out_of_scope": [
+          "Barcode scanning",
+          "Email notifications"
+        ]
+      }
+    },
+    {
+      "case_id": "student_management",
+      "title": "Student Management",
+      "requirement": "Build a student management application that stores student profiles, departments, email addresses and enrollment dates, with search and a dashboard.",
+      "expected_entities": [
+        "Student",
+        "Department"
+      ],
+      "expected_features": [
+        "student records",
+        "department management",
+        "student search"
+      ],
+      "expected_rag_sources": [
+        "fastapi_crud_patterns.md",
+        "frontend_fetch_patterns.md",
+        "python_project_structure.md"
+      ],
+      "reference_specification": {
+        "source_requirement": "Build a student management application that stores student profiles, departments, email addresses and enrollment dates, with search and a dashboard.",
+        "application_name": "Student Management System",
+        "application_slug": "student-management-benchmark",
+        "purpose": "Maintain student profiles and their department assignments.",
+        "application_category": "student management system",
+        "target_users": [
+          "School or college administrators"
+        ],
+        "user_roles": [
+          "Admin"
+        ],
+        "core_features": [
+          "student records",
+          "department management",
+          "student search",
+          "update student details",
+          "dashboard"
+        ],
+        "functional_requirements": [
+          {
+            "requirement_id": "FR-01",
+            "description": "Maintain department records",
+            "priority": "must",
+            "acceptance_criteria": [
+              "An administrator can create and update departments."
+            ]
+          },
+          {
+            "requirement_id": "FR-02",
+            "description": "Maintain student records",
+            "priority": "must",
+            "acceptance_criteria": [
+              "A student record stores a unique student ID and email."
+            ]
+          },
+          {
+            "requirement_id": "FR-03",
+            "description": "Assign students to departments",
+            "priority": "must",
+            "acceptance_criteria": [
+              "A student's department reference points to an existing department."
+            ]
+          },
+          {
+            "requirement_id": "FR-04",
+            "description": "Search students",
+            "priority": "must",
+            "acceptance_criteria": [
+              "An administrator can search by student name or student ID."
+            ]
+          }
+        ],
+        "non_functional_requirements": [],
+        "data_entities": [
+          {
+            "name": "Department",
+            "description": "An academic department.",
+            "fields": [
+              {
+                "name": "name",
+                "data_type": "string",
+                "required": true,
+                "unique": true,
+                "description": ""
+              },
+              {
+                "name": "code",
+                "data_type": "string",
+                "required": true,
+                "unique": true,
+                "description": ""
+              }
+            ],
+            "primary_key": "id",
+            "display_field": "name"
+          },
+          {
+            "name": "Student",
+            "description": "A student profile.",
+            "fields": [
+              {
+                "name": "student_id",
+                "data_type": "string",
+                "required": true,
+                "unique": true,
+                "description": ""
+              },
+              {
+                "name": "name",
+                "data_type": "string",
+                "required": true,
+                "unique": false,
+                "description": ""
+              },
+              {
+                "name": "email",
+                "data_type": "string",
+                "required": true,
+                "unique": true,
+                "description": ""
+              },
+              {
+                "name": "department_id",
+                "data_type": "integer",
+                "required": true,
+                "unique": false,
+                "description": ""
+              },
+              {
+                "name": "enrollment_date",
+                "data_type": "date",
+                "required": true,
+                "unique": false,
+                "description": ""
+              }
+            ],
+            "primary_key": "id",
+            "display_field": "name"
+          }
+        ],
+        "relationships": [
+          {
+            "from_entity": "Department",
+            "to_entity": "Student",
+            "relationship_type": "one-to-many",
+            "description": ""
+          }
+        ],
+        "suggested_pages": [
+          "Dashboard",
+          "Students",
+          "Departments"
+        ],
+        "pages": [
+          {
+            "name": "Dashboard",
+            "purpose": "Review student and department totals",
+            "components": [],
+            "related_entities": [
+              "Student",
+              "Department"
+            ]
+          },
+          {
+            "name": "Students",
+            "purpose": "Manage and search student profiles",
+            "components": [],
+            "related_entities": [
+              "Student",
+              "Department"
+            ]
+          },
+          {
+            "name": "Departments",
+            "purpose": "Manage department records",
+            "components": [],
+            "related_entities": [
+              "Department"
+            ]
+          }
+        ],
+        "authentication": {
+          "required": false,
+          "methods": [],
+          "notes": ""
+        },
+        "assumptions": [],
+        "open_questions": [],
+        "constraints": [
+          "Use FastAPI, HTML/CSS/JavaScript and SQLite."
+        ],
+        "out_of_scope": [
+          "Attendance tracking",
+          "Fee collection"
+        ]
+      }
+    },
+    {
+      "case_id": "inventory_management",
+      "title": "Inventory Management",
+      "requirement": "Build an inventory management application for products and stock movements. Users can manage products, record stock additions and removals, search products and see low-stock information.",
+      "expected_entities": [
+        "Product",
+        "StockMovement"
+      ],
+      "expected_features": [
+        "product management",
+        "stock movements",
+        "low-stock dashboard"
+      ],
+      "expected_rag_sources": [
+        "sqlite_search_and_indexes.md",
+        "fastapi_crud_patterns.md",
+        "security_guidelines.md"
+      ],
+      "reference_specification": {
+        "source_requirement": "Build an inventory management application for products and stock movements. Users can manage products, record stock additions and removals, search products and see low-stock information.",
+        "application_name": "Inventory Management System",
+        "application_slug": "inventory-management-benchmark",
+        "purpose": "Track product catalogues and stock movement history.",
+        "application_category": "inventory management system",
+        "target_users": [
+          "Small business inventory managers"
+        ],
+        "user_roles": [
+          "Admin",
+          "Inventory Staff"
+        ],
+        "core_features": [
+          "product management",
+          "stock movements",
+          "add stock",
+          "remove stock",
+          "product search",
+          "low-stock dashboard"
+        ],
+        "functional_requirements": [
+          {
+            "requirement_id": "FR-01",
+            "description": "Manage products",
+            "priority": "must",
+            "acceptance_criteria": [
+              "Products have a unique SKU, name, quantity and unit price."
+            ]
+          },
+          {
+            "requirement_id": "FR-02",
+            "description": "Record stock movement",
+            "priority": "must",
+            "acceptance_criteria": [
+              "A movement references an existing product and records quantity change."
+            ]
+          },
+          {
+            "requirement_id": "FR-03",
+            "description": "Search products",
+            "priority": "must",
+            "acceptance_criteria": [
+              "Users can search product names and SKUs."
+            ]
+          },
+          {
+            "requirement_id": "FR-04",
+            "description": "Identify low stock",
+            "priority": "must",
+            "acceptance_criteria": [
+              "The dashboard displays products at or below their reorder level."
+            ]
+          }
+        ],
+        "non_functional_requirements": [],
+        "data_entities": [
+          {
+            "name": "Product",
+            "description": "A product held in inventory.",
+            "fields": [
+              {
+                "name": "sku",
+                "data_type": "string",
+                "required": true,
+                "unique": true,
+                "description": ""
+              },
+              {
+                "name": "name",
+                "data_type": "string",
+                "required": true,
+                "unique": false,
+                "description": ""
+              },
+              {
+                "name": "category",
+                "data_type": "string",
+                "required": true,
+                "unique": false,
+                "description": ""
+              },
+              {
+                "name": "quantity",
+                "data_type": "integer",
+                "required": true,
+                "unique": false,
+                "description": ""
+              },
+              {
+                "name": "unit_price",
+                "data_type": "number",
+                "required": true,
+                "unique": false,
+                "description": ""
+              },
+              {
+                "name": "reorder_level",
+                "data_type": "integer",
+                "required": true,
+                "unique": false,
+                "description": ""
+              }
+            ],
+            "primary_key": "id",
+            "display_field": "name"
+          },
+          {
+            "name": "StockMovement",
+            "description": "A stock addition or removal event.",
+            "fields": [
+              {
+                "name": "product_id",
+                "data_type": "integer",
+                "required": true,
+                "unique": false,
+                "description": ""
+              },
+              {
+                "name": "quantity_change",
+                "data_type": "integer",
+                "required": true,
+                "unique": false,
+                "description": ""
+              },
+              {
+                "name": "movement_type",
+                "data_type": "string",
+                "required": true,
+                "unique": false,
+                "description": ""
+              },
+              {
+                "name": "movement_date",
+                "data_type": "date",
+                "required": true,
+                "unique": false,
+                "description": ""
+              },
+              {
+                "name": "notes",
+                "data_type": "text",
+                "required": false,
+                "unique": false,
+                "description": ""
+              }
+            ],
+            "primary_key": "id",
+            "display_field": "movement_type"
+          }
+        ],
+        "relationships": [
+          {
+            "from_entity": "Product",
+            "to_entity": "StockMovement",
+            "relationship_type": "one-to-many",
+            "description": ""
+          }
+        ],
+        "suggested_pages": [
+          "Dashboard",
+          "Products",
+          "Stock Movements"
+        ],
+        "pages": [
+          {
+            "name": "Dashboard",
+            "purpose": "Review inventory totals and low-stock products",
+            "components": [],
+            "related_entities": [
+              "Product",
+              "StockMovement"
+            ]
+          },
+          {
+            "name": "Products",
+            "purpose": "Manage and search products",
+            "components": [],
+            "related_entities": [
+              "Product"
+            ]
+          },
+          {
+            "name": "Stock Movements",
+            "purpose": "Record stock changes",
+            "components": [],
+            "related_entities": [
+              "StockMovement",
+              "Product"
+            ]
+          }
+        ],
+        "authentication": {
+          "required": false,
+          "methods": [],
+          "notes": ""
+        },
+        "assumptions": [],
+        "open_questions": [],
+        "constraints": [
+          "Use FastAPI, HTML/CSS/JavaScript and SQLite."
+        ],
+        "out_of_scope": [
+          "Supplier purchasing",
+          "Accounting integration"
+        ]
+      }
+    },
+    {
+      "case_id": "quiz_application",
+      "title": "Quiz Application",
+      "requirement": "Build a quiz application where administrators create quizzes and questions, and students can record attempts and scores. Include a quiz list and dashboard.",
+      "expected_entities": [
+        "Quiz",
+        "Question",
+        "QuizAttempt"
+      ],
+      "expected_features": [
+        "quiz management",
+        "question management",
+        "record attempts"
+      ],
+      "expected_rag_sources": [
+        "frontend_fetch_patterns.md",
+        "fastapi_crud_patterns.md",
+        "testing_and_debugging.md"
+      ],
+      "reference_specification": {
+        "source_requirement": "Build a quiz application where administrators create quizzes and questions, and students can record attempts and scores. Include a quiz list and dashboard.",
+        "application_name": "Quiz Application",
+        "application_slug": "quiz-application-benchmark",
+        "purpose": "Manage quizzes, multiple-choice questions and student attempts.",
+        "application_category": "quiz application",
+        "target_users": [
+          "Teachers",
+          "Students"
+        ],
+        "user_roles": [
+          "Admin",
+          "Student"
+        ],
+        "core_features": [
+          "quiz management",
+          "question management",
+          "multiple choice questions",
+          "record attempts",
+          "score tracking",
+          "quiz dashboard"
+        ],
+        "functional_requirements": [
+          {
+            "requirement_id": "FR-01",
+            "description": "Manage quizzes",
+            "priority": "must",
+            "acceptance_criteria": [
+              "An administrator can create and update quiz records."
+            ]
+          },
+          {
+            "requirement_id": "FR-02",
+            "description": "Manage questions",
+            "priority": "must",
+            "acceptance_criteria": [
+              "A question belongs to an existing quiz and has answer options."
+            ]
+          },
+          {
+            "requirement_id": "FR-03",
+            "description": "Record attempts",
+            "priority": "must",
+            "acceptance_criteria": [
+              "A quiz attempt references a quiz and stores a score."
+            ]
+          },
+          {
+            "requirement_id": "FR-04",
+            "description": "Review quiz activity",
+            "priority": "must",
+            "acceptance_criteria": [
+              "The dashboard lists quiz and attempt counts."
+            ]
+          }
+        ],
+        "non_functional_requirements": [],
+        "data_entities": [
+          {
+            "name": "Quiz",
+            "description": "A quiz container.",
+            "fields": [
+              {
+                "name": "title",
+                "data_type": "string",
+                "required": true,
+                "unique": false,
+                "description": ""
+              },
+              {
+                "name": "description",
+                "data_type": "text",
+                "required": false,
+                "unique": false,
+                "description": ""
+              },
+              {
+                "name": "duration_minutes",
+                "data_type": "integer",
+                "required": true,
+                "unique": false,
+                "description": ""
+              }
+            ],
+            "primary_key": "id",
+            "display_field": "title"
+          },
+          {
+            "name": "Question",
+            "description": "A multiple-choice question belonging to a quiz.",
+            "fields": [
+              {
+                "name": "quiz_id",
+                "data_type": "integer",
+                "required": true,
+                "unique": false,
+                "description": ""
+              },
+              {
+                "name": "prompt",
+                "data_type": "text",
+                "required": true,
+                "unique": false,
+                "description": ""
+              },
+              {
+                "name": "option_a",
+                "data_type": "string",
+                "required": true,
+                "unique": false,
+                "description": ""
+              },
+              {
+                "name": "option_b",
+                "data_type": "string",
+                "required": true,
+                "unique": false,
+                "description": ""
+              },
+              {
+                "name": "option_c",
+                "data_type": "string",
+                "required": true,
+                "unique": false,
+                "description": ""
+              },
+              {
+                "name": "option_d",
+                "data_type": "string",
+                "required": true,
+                "unique": false,
+                "description": ""
+              },
+              {
+                "name": "correct_option",
+                "data_type": "string",
+                "required": true,
+                "unique": false,
+                "description": ""
+              }
+            ],
+            "primary_key": "id",
+            "display_field": "prompt"
+          },
+          {
+            "name": "QuizAttempt",
+            "description": "A student's attempt at a quiz.",
+            "fields": [
+              {
+                "name": "quiz_id",
+                "data_type": "integer",
+                "required": true,
+                "unique": false,
+                "description": ""
+              },
+              {
+                "name": "student_name",
+                "data_type": "string",
+                "required": true,
+                "unique": false,
+                "description": ""
+              },
+              {
+                "name": "score",
+                "data_type": "number",
+                "required": true,
+                "unique": false,
+                "description": ""
+              },
+              {
+                "name": "attempted_at",
+                "data_type": "datetime",
+                "required": true,
+                "unique": false,
+                "description": ""
+              }
+            ],
+            "primary_key": "id",
+            "display_field": "student_name"
+          }
+        ],
+        "relationships": [
+          {
+            "from_entity": "Quiz",
+            "to_entity": "Question",
+            "relationship_type": "one-to-many",
+            "description": ""
+          },
+          {
+            "from_entity": "Quiz",
+            "to_entity": "QuizAttempt",
+            "relationship_type": "one-to-many",
+            "description": ""
+          }
+        ],
+        "suggested_pages": [
+          "Dashboard",
+          "Quizzes",
+          "Questions",
+          "Attempts"
+        ],
+        "pages": [
+          {
+            "name": "Dashboard",
+            "purpose": "Review quiz and attempt totals",
+            "components": [],
+            "related_entities": [
+              "Quiz",
+              "QuizAttempt"
+            ]
+          },
+          {
+            "name": "Quizzes",
+            "purpose": "Manage quizzes",
+            "components": [],
+            "related_entities": [
+              "Quiz"
+            ]
+          },
+          {
+            "name": "Questions",
+            "purpose": "Manage multiple-choice questions",
+            "components": [],
+            "related_entities": [
+              "Question",
+              "Quiz"
+            ]
+          },
+          {
+            "name": "Attempts",
+            "purpose": "Review quiz attempts and scores",
+            "components": [],
+            "related_entities": [
+              "QuizAttempt",
+              "Quiz"
+            ]
+          }
+        ],
+        "authentication": {
+          "required": false,
+          "methods": [],
+          "notes": ""
+        },
+        "assumptions": [],
+        "open_questions": [],
+        "constraints": [
+          "Use FastAPI, HTML/CSS/JavaScript and SQLite."
+        ],
+        "out_of_scope": [
+          "Timed exam enforcement",
+          "Proctoring",
+          "Automated grading of free-text answers"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+# Python environments and cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local secrets
+.env
+
+# Local generated data (keep folder structure)
+data/analyses/*.json
+!data/analyses/.gitkeep
+
+data/architectures/*.json
+data/architectures/*.sql
+!data/architectures/.gitkeep
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+data/execution_logs/*.log
+data/executions/*.json
+
+# Local RAG vector index
+data/rag/*.sqlite3
+data/rag/*.sqlite3-shm
+data/rag/*.sqlite3-wal
+!data/rag/.gitkeep
+
+# Phase 10 evaluation outputs (retain folder structure; export reports deliberately)
+data/evaluation/reports/*
+!data/evaluation/reports/.gitkeep
+data/evaluation/testing_reports/*
+data/evaluation/debugging_reports/*
+data/evaluation/debugging_backups/*
+data/evaluation/human_reviews/*.json
+data/evaluation/requirement_comparisons/*.json
+workspaces/benchmark_generated/*
+!workspaces/benchmark_generated/.gitkeep
+# Local AI output cache contains generated specifications and must remain local.
+data/ai_cache/
+
+# Generated project workspaces
+/workspaces/generated/**
+!/workspaces/generated/.gitkeep
+
+# Runtime debugging reports
+/data/debugging/reports/**
+
+# Runtime testing reports
+/data/testing/reports/**
