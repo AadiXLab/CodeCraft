@@ -197,3 +197,34 @@ Prepare a saved architecture and generated application as a fallback in case pro
 ---
 
 **Repository:** [AadiXLab/CodeCraft](https://github.com/AadiXLab/CodeCraft)
+
+## Application screenshots
+
+The following screenshots show the main CodeCraft interface and its core workflow.
+
+### Overview dashboard
+![CodeCraft overview dashboard](docs/screenshots/overview.png)
+
+### Build an application
+![CodeCraft application builder](docs/screenshots/build-app.png)
+
+### Architecture planning
+![CodeCraft architecture planning](docs/screenshots/architecture.png)
+
+### Agentic workflow
+![CodeCraft agentic workflow](docs/screenshots/agentic-workflow.png)
+
+### Knowledge base and RAG
+![CodeCraft RAG knowledge base](docs/screenshots/rag-knowledge-base.png)
+
+### Generated application
+![Generated application preview](docs/screenshots/generated-app.png)
+
+### Testing results
+![CodeCraft testing results](docs/screenshots/testing-results.png)
+
+### Evaluation dashboard
+![CodeCraft evaluation dashboard](docs/screenshots/evaluation.png)
+
+### AI provider settings
+![CodeCraft AI settings](docs/screenshots/ai-settings.png)
