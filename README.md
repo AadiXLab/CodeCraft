@@ -56,7 +56,11 @@ The interface provides coordinated high-contrast light and dark palettes. Text, 
 
 LangGraph coordinates the agentic stages and exposes workflow execution for inspection. Generated applications are kept under `workspaces/generated`.
 
-See [System Architecture](docs/SYSTEM_ARCHITECTURE.md) for detailed design and diagrams.
+### System architecture diagram
+
+![CodeCraft system architecture](docs/SYSTEM_ARCHITECTURE_DIAGRAM.md)
+
+For the detailed component explanation, workflow diagrams, data artifacts and trust boundaries, see [System Architecture](docs/SYSTEM_ARCHITECTURE.md) and the [standalone architecture diagram](docs/SYSTEM_ARCHITECTURE_DIAGRAM.md).
 
 ## AI providers and request limits
 
